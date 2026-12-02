@@ -35,14 +35,14 @@ public class IdeaApiClient
         _restClient = new RestClient(options);
     }
 
-    public async Task<RestResponse<ApiResponseDto>> CreateIdea()
+    public async Task<RestResponse<ApiResponseDto>> CreateAnIdea()
     {
         RestRequest request = new RestRequest("/api/Idea/Create", Method.Post);
         request.AddJsonBody(new
         {
             Title = "New Title",
             Description = "none",
-            Url = " "
+            Url = ""
         });
         return await _restClient.ExecuteAsync<ApiResponseDto>(request);
     }
@@ -64,7 +64,7 @@ public class IdeaApiClient
         return response.Data[response.Data.Length - 1].Id;
     }
 
-    public async Task<RestResponse<ApiResponseDto>> EditIdea()
+    public async Task<RestResponse<ApiResponseDto>> EditAnIdea()
     {
         RestRequest request = new RestRequest("/api/Idea/Edit", Method.Put);
         request.AddQueryParameter("ideaId", await GetLastIdeaId());
@@ -73,7 +73,7 @@ public class IdeaApiClient
         {
             Title = "New Title Update",
             Description = "Optional",
-            Url = " "
+            Url = ""
         });
         return await _restClient.ExecuteAsync<ApiResponseDto>(request);
     }
@@ -85,22 +85,30 @@ public class IdeaApiClient
         return await _restClient.ExecuteAsync<string>(request);
     }
     
-    public async Task<RestResponse<ApiResponseDto>> CreateIdeaWithMissingFields()
+    public async Task<RestResponse<ApiResponseDto>> CreateAnIdeaWithMissingFields()
     {
         RestRequest request = new RestRequest("/api/Idea/Create", Method.Post);
         request.AddJsonBody(new
         {
-            Title = "",
-            Description = "",
-            Url = " "
+            title = "",
+            url = "",
+            description = ""
+           
         });
         return await _restClient.ExecuteAsync<ApiResponseDto>(request);
     }
     
-    public async Task<RestResponse<ApiResponseDto>> EditMissingIdeaId()
+    public async Task<RestResponse<ApiResponseDto>> EditAnIdeaWithMissingId()
     {
         RestRequest request = new RestRequest("/api/Idea/Edit", Method.Put);
-        request.AddQueryParameter("ideaId","none");
+        request.AddQueryParameter("ideaId","none-existent");
+        request.AddJsonBody(new
+        {
+            title = "New Title",
+            url = "",
+            description = "none"
+           
+        });
         
         return await _restClient.ExecuteAsync<ApiResponseDto>(request);
     }
