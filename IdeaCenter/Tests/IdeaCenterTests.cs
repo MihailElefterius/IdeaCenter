@@ -9,7 +9,7 @@ public class Tests
 
     private string? _email = "newolduser99@example.com";
     private readonly string? _password = "string";
-    private string? _baseUrl = "http://144.91.123.158:82/";
+    private string _baseUrl = "http://144.91.123.158:82/";
     private string? lastIdeaId;
 
     [OneTimeSetUp]
@@ -18,7 +18,8 @@ public class Tests
         _client = new IdeaApiClient();
 
         if (string.IsNullOrEmpty(_email) ||
-            string.IsNullOrEmpty(_password))
+            string.IsNullOrEmpty(_password)||
+            string.IsNullOrEmpty(_baseUrl))
         {
             throw new InvalidOperationException("Missing API credentials.");
         }
