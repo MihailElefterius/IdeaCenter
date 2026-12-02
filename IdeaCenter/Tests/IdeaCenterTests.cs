@@ -9,8 +9,8 @@ public class Tests
 
     private string? _email = "newolduser99@example.com";
     private readonly string? _password = "string";
-    private string _baseUrl = "http://144.91.123.158:82/";
-    private string lastIdeaId;
+    private string? _baseUrl = "http://144.91.123.158:82/";
+    private string? lastIdeaId;
 
     [OneTimeSetUp]
     public async Task Setup()
@@ -44,7 +44,7 @@ public class Tests
         //Act and Assert
         var result = await _client.GetAllIdeas();
         Assert.That(result.StatusCode, Is.EqualTo(HttpStatusCode.OK));
-        Assert.That(result.Data.Length, Is.GreaterThan(0));
+        Assert.That(result.Data?.Length, Is.GreaterThan(0));
         lastIdeaId = await _client.GetLastIdeaId();
     }
 
