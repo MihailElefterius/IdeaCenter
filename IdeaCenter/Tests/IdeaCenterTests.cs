@@ -7,9 +7,9 @@ public class Tests
 {
     private IdeaApiClient _client;
 
-    private string? _email = "newolduser99@example.com";
-    private readonly string? _password = "string";
-    private string _baseUrl = "http://144.91.123.158:82/";
+    private string? _email = Environment.GetEnvironmentVariable("API_EMAIL");
+    private readonly string? _password = Environment.GetEnvironmentVariable("API_PASSWORD");
+    private string? _baseUrl = "http://144.91.123.158:82/";
     private string? lastIdeaId;
 
     [OneTimeSetUp]
